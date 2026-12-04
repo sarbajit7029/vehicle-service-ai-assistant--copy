@@ -11,7 +11,7 @@ from app.schemas.common import SchemaBase
 class JobCardStatus(str, Enum):
     """Allowed job-card statuses."""
 
-    OPEN = "OPEN"
+    PENDING = "PENDING"
     IN_PROGRESS = "IN_PROGRESS"
     COMPLETED = "COMPLETED"
     CANCELLED = "CANCELLED"
@@ -33,7 +33,7 @@ class JobCardCreate(SchemaBase):
         default_factory=dict,
     )
 
-    status: JobCardStatus = JobCardStatus.OPEN
+    status: JobCardStatus = JobCardStatus.PENDING
 
     @field_validator("notes")
     @classmethod

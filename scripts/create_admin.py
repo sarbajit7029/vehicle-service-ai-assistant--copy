@@ -1,41 +1,33 @@
+
 from getpass import getpass
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 
 from app.core.security import hash_password
 from app.db.models.user import User
 from app.db.session import SessionLocal
 
 
-def create_admin() -> None:
-    print("=" * 60)
-    print("CREATE ADMIN USER")
-    print("=" * 60)
+def main():
+    print("\n=== Create Administrator Account ===\n")
 
-    name = input("Admin name: ").strip()
-    email = input("Admin email: ").strip().lower()
+    name = input("Administrator name: ").strip()
+    email = input("Administrator email: ").strip().lower()
 
-    if not name:
-        print("ERROR: Name cannot be empty.")
+    if not name or not email:
+        print("Name and email are required.")
         return
 
-    if not email:
-        print("ERROR: Email cannot be empty.")
-        return
-
-    password = getpass("Admin password: ")
-    confirm_password = getpass("Confirm password: ")
-
-    if not password:
-        print("ERROR: Password cannot be empty.")
-        return
+    password = getpass("Enter administrator password: ")
+    confirm_password = getpass("Confirm administrator password: ")
 
     if password != confirm_password:
-        print("ERROR: Passwords do not match.")
+        print("Passwords do not match.")
         return
 
     if len(password) < 8:
-        print("ERROR: Password must contain at least 8 characters.")
+        print("Password must contain at least 8 characters.")
         return
 
     db = SessionLocal()
@@ -45,17 +37,9 @@ def create_admin() -> None:
             select(User).where(User.email == email)
         )
 
-        if existing_user is not None:
-            print(f"ERROR: A user with email '{email}' already exists.")
-
-            if existing_user.role == "ADMIN":
-                print("That user is already an ADMIN.")
-            else:
-                print(
-                    f"Existing user role: {existing_user.role}. "
-                    "No changes were made."
-                )
-
+        if existing_user:
+            print("This email is already registered.")
+            print("No existing account was changed.")
             return
 
         admin = User(
@@ -70,23 +54,23 @@ def create_admin() -> None:
         db.commit()
         db.refresh(admin)
 
-        print()
-        print("SUCCESS: ADMIN user created.")
+        print("\nAdministrator created successfully!")
         print(f"User ID: {admin.id}")
-        print(f"Name: {admin.name}")
         print(f"Email: {admin.email}")
         print(f"Role: {admin.role}")
-        print()
-        print("The password was not stored in this script.")
+        print(f"Active: {admin.is_active}")
 
-    except Exception as exc:
+    except IntegrityError:
         db.rollback()
-        print(f"ERROR: Could not create admin user.")
-        print(f"Details: {exc}")
+        print("Could not create administrator. Check whether the email is already registered.")
+
+    except Exception:
+        db.rollback()
+        print("An unexpected error occurred. Check your application configuration.")
 
     finally:
         db.close()
 
 
 if __name__ == "__main__":
-    create_admin()
+    main()

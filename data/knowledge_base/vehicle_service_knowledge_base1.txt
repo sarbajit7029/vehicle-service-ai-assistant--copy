@@ -1,0 +1,355 @@
+
+VEHICLE SERVICE AI ASSISTANT
+100 QUESTIONS AND ANSWERS
+========================================
+
+SECTION 1: GENERAL VEHICLE MAINTENANCE
+
+Q1. Why is regular vehicle maintenance important?
+A: Regular vehicle maintenance keeps your vehicle safe, reliable, and efficient. It helps prevent unexpected breakdowns, improves performance, reduces repair costs, and increases vehicle lifespan.
+
+Q2. How often should I service my vehicle?
+A: Follow the maintenance schedule provided in your vehicle owner's manual. Service intervals depend on vehicle model, mileage, engine type, and driving conditions.
+
+Q3. What happens if I skip regular servicing?
+A: Skipping servicing can cause increased engine wear, poor fuel efficiency, brake problems, unexpected breakdowns, and expensive repairs.
+
+Q4. What should I check before a long journey?
+A: Check engine oil, coolant, tyre pressure, tyre condition, brakes, headlights, indicators, wipers, battery condition, and fuel level.
+
+Q5. How can I increase my vehicle's lifespan?
+A: Follow the manufacturer's service schedule, use recommended engine oil, maintain correct tyre pressure, drive smoothly, and repair problems promptly.
+
+Q6. What is preventive maintenance?
+A: Preventive maintenance means regularly inspecting and servicing vehicle components to prevent failures and unexpected repairs.
+
+Q7. Should I warm up my vehicle before driving?
+A: Most modern vehicles do not require long idling. Start the engine and drive gently once ready, following the owner's manual.
+
+Q8. Why should I maintain vehicle service records?
+A: Service records help track repairs, monitor maintenance history, plan future servicing, and provide useful information when selling the vehicle.
+
+Q9. What is included in a full vehicle service?
+A: A full service may include engine oil replacement, filter inspection or replacement, brake inspection, tyre inspection, fluid checks, battery checks, and general vehicle inspection. The exact checklist depends on the vehicle and service package.
+
+Q10. What are the signs that my vehicle needs servicing?
+A: Common signs include unusual noises, warning lights, reduced fuel efficiency, vibration, fluid leaks, difficulty starting, and poor performance.
+
+========================================
+SECTION 2: ENGINE AND ENGINE OIL
+========================================
+
+Q11. How often should I change my engine oil?
+A: Follow the mileage or time interval recommended by the manufacturer. The correct interval depends on the engine, oil type, and driving conditions.
+
+Q12. How do I check engine oil levels?
+A: Park on level ground, switch off the engine, and follow the owner's manual. If your vehicle has a dipstick, remove it, wipe it clean, reinsert it fully, and check whether the oil level is between the minimum and maximum marks.
+
+Q13. What happens if engine oil is too low?
+A: Low engine oil can cause poor lubrication, overheating, increased engine wear, and serious engine damage. Stop safely and switch off the engine if the oil-pressure warning light appears.
+
+Q14. Can I use any engine oil in my vehicle?
+A: No. Use engine oil with the viscosity and specifications recommended by the vehicle manufacturer.
+
+Q15. Why does engine oil become black?
+A: Engine oil can become darker as it collects contaminants and combustion by-products. Colour alone does not determine whether oil needs replacement. Follow the recommended service interval.
+
+Q16. Why is my engine making a knocking noise?
+A: Engine knocking can be caused by lubrication problems, combustion issues, or worn engine components. Avoid hard acceleration and arrange professional inspection.
+
+Q17. Why is my vehicle producing excessive smoke?
+A: Excessive exhaust smoke can indicate engine, fuel-system, or oil-related problems. Persistent blue, black, or thick white smoke should be inspected by a qualified technician.
+
+Q18. Why is my vehicle consuming more fuel?
+A: Possible causes include low tyre pressure, a dirty air filter, worn spark plugs, fuel-system problems, sensor faults, or poor driving habits.
+
+Q19. What is an engine air filter?
+A: An engine air filter removes dust and debris from the air entering the engine. A dirty or damaged filter can affect engine performance and should be inspected regularly.
+
+Q20. What should I do if the check-engine light comes on?
+A: Check the owner's manual and arrange a diagnostic inspection. If the light flashes or the engine runs roughly, loses power, or overheats, stop safely and seek professional assistance.
+
+========================================
+SECTION 3: TYRES AND WHEELS
+========================================
+
+Q21. What is the correct tyre pressure for my vehicle?
+A: Check the tyre-information label on your vehicle or the owner's manual. Do not use the maximum pressure printed on the tyre sidewall as the normal recommended pressure.
+
+Q22. How often should I check tyre pressure?
+A: Check tyre pressure at least once a month and before long journeys. Check when tyres are cold.
+
+Q23. When should I replace my tyres?
+A: Replace tyres when tread depth reaches the legal limit, when damage or cracks appear, or when the manufacturer recommends replacement.
+
+Q24. Why is my tyre losing air repeatedly?
+A: Possible causes include punctures, damaged valves, rim leaks, or tyre damage. Have the tyre inspected by a qualified technician.
+
+Q25. What is wheel alignment?
+A: Wheel alignment adjusts wheel angles according to manufacturer specifications. Proper alignment helps improve handling and reduce uneven tyre wear.
+
+Q26. What is wheel balancing?
+A: Wheel balancing distributes weight evenly around the wheel and tyre assembly. Poor balancing can cause vibration while driving.
+
+Q27. Why does my steering wheel vibrate at high speed?
+A: Possible causes include unbalanced wheels, damaged tyres, bent rims, alignment problems, or worn suspension components.
+
+Q28. What causes uneven tyre wear?
+A: Uneven tyre wear can be caused by incorrect tyre pressure, poor alignment, wheel imbalance, or worn suspension components.
+
+Q29. Can I drive with a punctured tyre?
+A: Do not continue driving on a flat or visibly damaged tyre. Stop safely and use an approved spare tyre or arrange roadside assistance.
+
+Q30. Why should tyres be rotated?
+A: Tyre rotation changes tyre positions according to the manufacturer's recommended pattern. It helps promote more even tyre wear.
+
+========================================
+SECTION 4: BRAKES AND VEHICLE SAFETY
+========================================
+
+Q31. What are the signs that my brakes need servicing?
+A: Warning signs include squeaking, grinding, vibration, a soft brake pedal, longer stopping distances, or a brake warning light.
+
+Q32. Why are my brakes making a squeaking noise?
+A: Brake squeaking may be caused by dust, moisture, worn brake pads, or other brake component problems. Persistent noise should be inspected.
+
+Q33. What should I do if my brake pedal feels soft?
+A: A soft or sinking brake pedal may indicate a serious braking-system problem. Stop safely, do not continue driving, and arrange professional assistance.
+
+Q34. What should I do if the brake warning light comes on?
+A: Stop safely and check the owner's manual. The warning may indicate an engaged parking brake, low brake fluid, or a braking-system fault. Do not drive if braking performance is affected.
+
+Q35. What is ABS in a vehicle?
+A: ABS stands for Anti-lock Braking System. It helps prevent the wheels from locking during hard braking and helps the driver maintain steering control.
+
+Q36. Can I drive if I hear grinding while braking?
+A: Grinding may indicate severely worn brake pads or damaged brake components. Avoid driving and arrange prompt professional inspection.
+
+Q37. Why does my vehicle pull to one side when braking?
+A: Possible causes include uneven brake operation, tyre problems, alignment issues, or suspension faults. Have the vehicle inspected.
+
+Q38. What is brake fluid?
+A: Brake fluid transfers force through the hydraulic braking system. Use only the fluid specification recommended by the manufacturer.
+
+Q39. How often should I replace brake fluid?
+A: Follow the manufacturer's recommended replacement interval. It varies according to vehicle model and brake-fluid specification.
+
+Q40. Is it safe to drive with the ABS warning light on?
+A: An ABS warning may mean the anti-lock function is unavailable, although normal braking may remain. Arrange inspection promptly. If the red brake warning light is also on or braking feels abnormal, stop safely and seek assistance.
+
+========================================
+SECTION 5: BATTERY AND ELECTRICAL SYSTEM
+========================================
+
+Q41. How long does a vehicle battery usually last?
+A: Many conventional vehicle batteries last around three to five years. Actual battery life depends on climate, usage, battery type, and charging-system condition.
+
+Q42. What are the signs of a weak battery?
+A: Common signs include slow engine cranking, dim headlights, difficulty starting, electrical problems, and battery warning indicators.
+
+Q43. Why is my vehicle not starting?
+A: Possible causes include a weak battery, loose battery terminals, faulty starter motor, fuel-supply problems, or ignition-system faults.
+
+Q44. What does the battery warning light mean?
+A: It may indicate a charging-system problem involving the alternator, battery, wiring, or drive belt. Stop safely and arrange inspection if the warning remains on.
+
+Q45. How can I maintain my vehicle battery?
+A: Keep battery terminals clean, ensure the battery is securely mounted, avoid leaving electrical accessories switched on unnecessarily, and have the charging system checked when required.
+
+Q46. Can I jump-start my vehicle?
+A: Only follow the procedure specified in the owner's manual. Incorrect jump-starting can cause injury or electrical damage. Hybrid and electric vehicles may have special procedures.
+
+Q47. Why are my headlights dim?
+A: Possible causes include a weak battery, alternator problems, poor electrical connections, damaged bulbs, or cloudy headlamp lenses.
+
+Q48. Why is my car horn not working?
+A: Possible causes include a blown fuse, faulty horn, damaged wiring, relay problems, or a faulty steering-wheel switch.
+
+Q49. Why does my battery keep draining?
+A: Possible causes include leaving lights on, a faulty alternator, an electrical short circuit, or a component drawing power while the vehicle is parked.
+
+Q50. How do I know if my alternator is faulty?
+A: Warning signs may include a battery warning light, dimming lights, electrical failures, unusual noises, or repeated battery discharge. A charging-system test can confirm the problem.
+
+========================================
+SECTION 6: COOLING SYSTEM AND OVERHEATING
+========================================
+
+Q51. Why does my engine overheat?
+A: Possible causes include low coolant, coolant leaks, a faulty thermostat, radiator problems, cooling-fan failure, or water-pump problems.
+
+Q52. What should I do if my engine overheats?
+A: Stop in a safe place, switch off the engine, and allow it to cool. Never open the radiator cap while the engine is hot. Arrange professional inspection.
+
+Q53. What is engine coolant?
+A: Engine coolant is a specially formulated fluid that helps regulate engine temperature and protect cooling-system components.
+
+Q54. Can I add plain water instead of coolant?
+A: Water may be allowed as a temporary emergency measure for some vehicles, but it is not a substitute for the specified coolant mixture. Follow the owner's manual and have the system corrected promptly.
+
+Q55. How often should I replace engine coolant?
+A: Coolant replacement intervals depend on the vehicle and coolant formulation. Follow the owner's manual and use the recommended coolant.
+
+Q56. Why is coolant leaking from my vehicle?
+A: Possible causes include damaged hoses, radiator leaks, loose connections, water-pump problems, or a damaged coolant reservoir.
+
+Q57. Is it safe to open the radiator cap when the engine is hot?
+A: No. Hot coolant is pressurised and can cause severe burns. Wait until the engine is fully cool and follow the manufacturer's instructions.
+
+Q58. What does the radiator do?
+A: The radiator transfers heat from engine coolant to the surrounding air, helping maintain the engine's operating temperature.
+
+Q59. What happens if the cooling fan stops working?
+A: The engine may overheat, especially at low speeds or while stationary. Stop safely if the temperature rises into the danger zone and arrange inspection.
+
+Q60. Why does my temperature gauge keep rising?
+A: Possible causes include low coolant, a faulty thermostat, radiator blockage, cooling-fan failure, or water-pump problems.
+
+========================================
+SECTION 7: TRANSMISSION, CLUTCH AND STEERING
+========================================
+
+Q61. What are the signs of transmission problems?
+A: Warning signs include delayed gear changes, slipping, harsh shifting, unusual noises, fluid leaks, burning smells, or transmission warning lights.
+
+Q62. How often should I change transmission fluid?
+A: Follow the vehicle manufacturer's recommended service interval and fluid specification. Requirements vary by transmission type.
+
+Q63. Why is my manual car clutch slipping?
+A: A slipping clutch may cause engine speed to increase without a matching increase in vehicle speed. Worn clutch components or hydraulic problems may be responsible.
+
+Q64. Why is my steering wheel hard to turn?
+A: Possible causes include a power-steering fault, low fluid in hydraulic systems, low tyre pressure, or damaged steering components.
+
+Q65. Why do I hear clicking noises while turning?
+A: Repeated clicking while turning can be associated with a worn CV joint, although other faults are possible. Have the vehicle inspected.
+
+Q66. What are the signs of a worn-out clutch?
+A: Signs may include clutch slipping, difficulty changing gears, unusual noises, vibration, or a high clutch engagement point.
+
+Q67. Why does my vehicle jerk while changing gears?
+A: Possible causes include transmission faults, clutch problems, worn mounts, or engine-management issues. A diagnostic inspection is recommended.
+
+Q68. What is the difference between manual and automatic transmission?
+A: A manual transmission requires the driver to operate the clutch and select gears. An automatic transmission changes gears automatically according to vehicle speed and operating conditions.
+
+Q69. Why does my gear lever become difficult to move?
+A: Possible causes include clutch problems, transmission-fluid issues, worn linkage, or internal transmission faults.
+
+Q70. What causes vibration while accelerating?
+A: Possible causes include worn engine or transmission mounts, damaged drive shafts, wheel problems, or engine misfiring.
+
+========================================
+SECTION 8: AIR CONDITIONING SYSTEM
+========================================
+
+Q71. Why is my car AC not cooling properly?
+A: Possible causes include low refrigerant due to a leak, a clogged cabin filter, compressor problems, condenser blockage, or cooling-fan faults.
+
+Q72. How often should I replace the cabin air filter?
+A: Follow the manufacturer's recommended interval. Dusty driving conditions may require more frequent inspection.
+
+Q73. Why does my AC produce a bad smell?
+A: Possible causes include moisture and microbial growth in the evaporator area, a dirty cabin filter, or debris in the air system.
+
+Q74. Why is my windshield fogging up?
+A: Fogging happens when moisture condenses on the glass. Use the vehicle's defogger or defroster settings and keep the glass clean.
+
+Q75. Why is water leaking from my car AC?
+A: Clear water dripping underneath a vehicle while the AC is running is often normal condensation. Water inside the cabin or unusual fluid leakage should be inspected.
+
+Q76. What causes weak airflow from AC vents?
+A: Possible causes include a clogged cabin filter, blower-motor problems, blocked vents, or an air-distribution fault.
+
+Q77. How do I maintain my vehicle's AC system?
+A: Keep the cabin filter maintained, use the AC periodically as recommended, keep the system's air intake clear, and arrange inspection if cooling performance changes.
+
+Q78. Why does my AC make unusual noises?
+A: Possible causes include a blower fan problem, loose components, compressor issues, or debris in the ventilation system.
+
+Q79. When should I refill AC refrigerant?
+A: Refrigerant should be checked and serviced when cooling performance indicates a problem. A leak should be identified and repaired rather than repeatedly topping up refrigerant.
+
+Q80. Why does my AC stop cooling after some time?
+A: Possible causes include icing, refrigerant leakage, compressor faults, cooling-fan problems, or sensor issues. A technician should diagnose the system.
+
+========================================
+SECTION 9: DASHBOARD WARNING LIGHTS AND TROUBLESHOOTING
+========================================
+
+Q81. What should I do when a dashboard warning light appears?
+A: Identify the symbol using the owner's manual. Red warnings often require stopping safely, while amber warnings usually indicate a problem that needs attention. Do not ignore unfamiliar warnings.
+
+Q82. What does the oil-pressure warning light mean?
+A: It may indicate dangerously low engine oil pressure. Stop safely and switch off the engine immediately. Do not restart until the cause has been checked.
+
+Q83. What does the engine temperature warning light mean?
+A: It indicates the engine may be overheating. Stop safely, switch off the engine, and allow it to cool. Never open the hot cooling system.
+
+Q84. What does the tyre-pressure warning light mean?
+A: It may indicate one or more tyres are underinflated or that the monitoring system has a fault. Check tyre pressures when cold and follow the manual.
+
+Q85. Why does my vehicle stall while driving?
+A: Possible causes include fuel-delivery problems, electrical faults, sensor failures, or engine-management issues. Move to a safe location and arrange diagnosis.
+
+Q86. Why is water dripping under my car?
+A: Clear, odourless water may be normal air-conditioning condensation. Coloured, oily, or sweet-smelling fluid may indicate a leak that needs inspection.
+
+Q87. What does the check-engine warning light indicate?
+A: It indicates that the engine-management system has detected a fault. A diagnostic scan is needed to identify the stored fault code and cause.
+
+Q88. What does the airbag warning light mean?
+A: It may indicate a fault in the airbag or supplemental restraint system. Arrange prompt inspection because airbags may not work as intended in a collision.
+
+Q89. What does the fuel warning light mean?
+A: It indicates that fuel is low and the vehicle should be refuelled soon. The remaining driving distance varies by vehicle and conditions.
+
+Q90. What does the power-steering warning light mean?
+A: It may indicate a fault in the electric or hydraulic power-steering system. Steering effort may increase. Stop safely if steering becomes difficult or unsafe.
+
+========================================
+SECTION 10: SERVICE CENTRE, REPAIR AND BOOKING
+========================================
+
+Q91. What happens during a routine vehicle service?
+A: Depending on the service package, technicians may inspect or replace engine oil, filters, fluids, brakes, tyres, lights, battery, and other components.
+
+Q92. What is a vehicle job card?
+A: A job card is a service record containing customer and vehicle details, reported problems, requested work, inspection findings, estimated costs, and work status.
+
+Q93. Why does the service centre inspect my vehicle before giving an estimate?
+A: Inspection helps identify the actual fault, required parts, labour, and additional work. The service centre should explain any revised estimate before carrying out extra repairs.
+
+Q94. Should I approve additional repairs without an explanation?
+A: No. Ask the service advisor to explain the fault, recommended repair, safety implications, parts, labour, and revised cost before approving additional work.
+
+Q95. What should I check before collecting my vehicle after servicing?
+A: Review the invoice and completed work, ask about replaced parts, check warning lights, confirm the reported problem has been addressed, and keep the service records.
+
+Q96. How can I book a vehicle service appointment?
+A: Contact the service centre or use its booking system. Provide your contact details, vehicle information, required service, and preferred appointment date and time.
+
+Q97. What information is required for vehicle service booking?
+A: Common details include customer name, phone number, vehicle registration number, make, model, year, service type, preferred date, and a description of the problem.
+
+Q98. How can I check my vehicle service booking status?
+A: Use the service centre's booking system or contact the service advisor. Provide your booking reference or registered phone number if requested.
+
+Q99. How can I get an estimated vehicle repair cost?
+A: Describe the problem and provide vehicle details. The service centre may need to inspect the vehicle before giving an accurate estimate. Costs depend on parts, labour, and the actual fault.
+
+Q100. How can I contact a service advisor?
+A: Use the contact details or communication options provided by the service centre. Share your vehicle registration number and explain your service requirement.
+
+========================================
+END OF KNOWLEDGE BASE
+========================================
+
+IMPORTANT AI ASSISTANT GUIDELINES
+
+1. Answer using approved knowledge documents and verified service-centre data.
+2. Never invent vehicle specifications, repair costs, warranty details, or booking availability.
+3. Ask for vehicle make, model, year, and symptoms when vehicle-specific advice is needed.
+4. For serious brake, steering, tyre, overheating, or oil-pressure problems, prioritise safety and recommend stopping safely and obtaining qualified assistance.
+5. Do not claim a service appointment is booked unless the booking system confirms it.
+6. Refer customers to the owner's manual for vehicle-specific maintenance intervals and specifications.

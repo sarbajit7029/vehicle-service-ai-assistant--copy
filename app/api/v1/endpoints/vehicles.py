@@ -54,9 +54,9 @@ def list_vehicles(
             current_user,
         )
 
-        vehicles = vehicle_crud.get_customer_vehicles(
+        vehicles = vehicle_crud.get_vehicles(
             db,
-            customer_id,
+            customer_id=customer_id,
         )
 
     elif current_user.role in {

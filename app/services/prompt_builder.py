@@ -47,6 +47,7 @@ answer.
 """
 
 
+
 def build_context(
     retrieved_chunks: list[Any],
 ) -> tuple[str, list[dict[str, Any]]]:
@@ -62,10 +63,20 @@ def build_context(
     sources: list[dict[str, Any]] = []
 
     for index, chunk in enumerate(retrieved_chunks, start=1):
-        document = getattr(chunk, "document", "Unknown document")
+        # Support the actual RetrievedChunk attributes and older objects.
+        document = (
+            getattr(chunk, "filename", None)
+            or getattr(chunk, "document", None)
+            or "Unknown document"
+        )
+
         page = getattr(chunk, "page", None)
         similarity = float(getattr(chunk, "similarity", 0.0))
-        text = getattr(chunk, "text", "")
+
+        text = (
+            getattr(chunk, "chunk_text", None)
+            or getattr(chunk, "text", "")
+        )
 
         if not text:
             continue
@@ -93,7 +104,6 @@ def build_context(
         )
 
     return "\n\n".join(context_parts), sources
-
 
 def build_rag_user_prompt(
     question: str,

@@ -3,7 +3,12 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "AI-Powered Vehicle Service Centre Knowledge and Booking Assistant"
+    """Application configuration loaded from the .env file."""
+
+    # Application
+    app_name: str = (
+        "AI-Powered Vehicle Service Centre Knowledge and Booking Assistant"
+    )
     app_version: str = "1.0.0"
     app_environment: str = "development"
     debug: bool = True
@@ -11,8 +16,11 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = 8000
 
+    # Database
     database_url: str
+    test_database_url: str | None = None
 
+    # Authentication
     secret_key: str
     access_token_expire_minutes: int = 30
 
@@ -39,38 +47,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-class Settings(BaseSettings):
-    # Existing settings
-    app_name: str
-    app_version: str
-    app_environment: str
-    debug: bool
-    host: str
-    port: int
-    database_url: str
-
-    # Step 13
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    embedding_dimension: int = 384
-    embedding_batch_size: int = 32
-
-    retrieval_top_k: int = 5
-    retrieval_similarity_threshold: float = 0.30
-
-   
-    groq_api_key: str | None = None
-    groq_model: str = "llama-3.1-8b-instant"
-    llm_provider: str = "groq"
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    embedding_dimension: int = 384
-    embedding_batch_size: int = 32
-
-    retrieval_top_k: int = 5
-    retrieval_similarity_threshold: float = 0.30
-    
-
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        extra="ignore",
-    )

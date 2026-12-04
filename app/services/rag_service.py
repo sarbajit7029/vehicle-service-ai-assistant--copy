@@ -1,3 +1,5 @@
+
+import re
 from dataclasses import dataclass
 from typing import Any
 
@@ -58,6 +60,38 @@ DOCUMENT_KNOWLEDGE_KEYWORDS = (
     "technical information",
     "manufacturer recommendation",
 )
+
+
+def is_greeting(question: str) -> bool:
+    """
+    Identify standalone greetings and common polite messages.
+    These do not require document retrieval.
+    """
+
+    normalized = question.lower().strip()
+    normalized = re.sub(r"[!?.,]+", "", normalized)
+    normalized = re.sub(r"\s+", " ", normalized)
+
+    greetings = {
+        "hello",
+        "hi",
+        "hey",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "how are you",
+        "how are you doing",
+        "thanks",
+        "thank you",
+    }
+
+    if normalized in greetings:
+        return True
+
+    # Support informal greetings such as hii, hiii and heyyy.
+    return bool(
+        re.fullmatch(r"h+i+|he+y+", normalized)
+    )
 
 
 def classify_question(question: str) -> str:
@@ -164,6 +198,7 @@ def rag_answer(
 
         Question
         -> Vehicle Safety Guard
+        -> Greeting Detection
         -> Question Classification
         -> Database Fact Check
         -> Approved Document Retrieval
@@ -181,7 +216,7 @@ def rag_answer(
     # 1. VEHICLE SAFETY GUARD
     # ---------------------------------------------------------
 
-    # Safety is checked before classification,
+    # Safety is checked before greeting detection,
     # retrieval, and LLM generation.
 
     safety_result = check_vehicle_safety(question)
@@ -203,13 +238,31 @@ def rag_answer(
         )
 
     # ---------------------------------------------------------
-    # 2. QUESTION CLASSIFICATION
+    # 2. HANDLE SIMPLE GREETINGS
+    # ---------------------------------------------------------
+
+    if is_greeting(question):
+        return RAGResult(
+            answer=(
+                "Hello! Welcome to the Vehicle Service AI Assistant. "
+                "I can help you with vehicle maintenance, servicing, "
+                "service schedules, tyres, brakes, and other approved "
+                "service-centre information. What would you like to know?"
+            ),
+            sources=[],
+            question_type="greeting",
+            used_retrieval=False,
+            safety_triggered=False,
+        )
+
+    # ---------------------------------------------------------
+    # 3. QUESTION CLASSIFICATION
     # ---------------------------------------------------------
 
     question_type = classify_question(question)
 
     # ---------------------------------------------------------
-    # 3. DATABASE FACTS
+    # 4. DATABASE FACTS
     # ---------------------------------------------------------
 
     if question_type == "database_fact":
@@ -226,7 +279,7 @@ def rag_answer(
         )
 
     # ---------------------------------------------------------
-    # 4. RETRIEVE APPROVED DOCUMENTS
+    # 5. RETRIEVE APPROVED DOCUMENTS
     # ---------------------------------------------------------
 
     chunks = retrieve(
@@ -236,14 +289,14 @@ def rag_answer(
     )
 
     # ---------------------------------------------------------
-    # 5. NO CONTEXT
+    # 6. NO CONTEXT
     # ---------------------------------------------------------
 
     if not chunks:
         return _no_context_result()
 
     # ---------------------------------------------------------
-    # 6. BUILD GROUNDED CONTEXT AND SOURCES
+    # 7. BUILD GROUNDED CONTEXT AND SOURCES
     # ---------------------------------------------------------
 
     context, sources = build_context(chunks)
@@ -252,7 +305,7 @@ def rag_answer(
         return _no_context_result()
 
     # ---------------------------------------------------------
-    # 7. GENERATE GROUNDED ANSWER
+    # 8. GENERATE GROUNDED ANSWER
     # ---------------------------------------------------------
 
     answer, provider_name, used_fallback = _generate_grounded_answer(
@@ -261,7 +314,7 @@ def rag_answer(
     )
 
     # ---------------------------------------------------------
-    # 8. RETURN ANSWER + SOURCES
+    # 9. RETURN ANSWER + SOURCES
     # ---------------------------------------------------------
 
     return RAGResult(

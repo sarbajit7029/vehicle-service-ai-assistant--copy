@@ -1,15 +1,22 @@
+
 from __future__ import annotations
 
 import logging
-import os
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    File,
+    Form,
+    HTTPException,
+    UploadFile,
+    status,
+)
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_current_user
-from app.db.session import get_db
+from app.api.deps import get_current_user, get_db
 from app.db.models import KnowledgeChunk, KnowledgeDocument, User
 from app.services.chunking import chunk_document
 from app.services.document_loader import (
@@ -17,6 +24,7 @@ from app.services.document_loader import (
     extract_text,
     get_document_type,
 )
+from app.services.vector_store import index_document_chunks
 
 
 logger = logging.getLogger(__name__)
@@ -26,13 +34,11 @@ router = APIRouter(
     tags=["Documents"],
 )
 
-
 UPLOAD_DIRECTORY = Path("data") / "knowledge_base"
 
-# 10 MB maximum upload size.
+# Maximum upload size: 10 MB.
 MAX_FILE_SIZE = 10 * 1024 * 1024
 
-# Only approved knowledge categories are accepted.
 APPROVED_DOCUMENT_CATEGORIES = {
     "SERVICE_MANUAL",
     "MAINTENANCE_SCHEDULE",
@@ -41,11 +47,8 @@ APPROVED_DOCUMENT_CATEGORIES = {
 
 
 def _validate_staff_role(user: User) -> None:
-    """
-    Allow only users authorized to manage knowledge documents.
+    """Allow only authorized workshop staff to upload documents."""
 
-    ADMIN and SERVICE_ADVISOR are treated as authorized workshop staff.
-    """
     allowed_roles = {
         "ADMIN",
         "SERVICE_ADVISOR",
@@ -65,13 +68,9 @@ def _validate_staff_role(user: User) -> None:
 
 
 def _safe_storage_path(original_filename: str) -> Path:
-    """
-    Generate a safe storage path.
+    """Generate a unique storage filename."""
 
-    The original filename is never used directly as the storage filename.
-    """
     extension = Path(original_filename).suffix.lower()
-
     unique_name = f"{uuid.uuid4().hex}{extension}"
 
     UPLOAD_DIRECTORY.mkdir(
@@ -84,12 +83,11 @@ def _safe_storage_path(original_filename: str) -> Path:
 
 def _validate_extension(filename: str) -> str:
     """Validate and return the document format."""
+
     extension = Path(filename).suffix.lower()
 
     if extension not in SUPPORTED_EXTENSIONS:
-        supported = ", ".join(
-            sorted(SUPPORTED_EXTENSIONS.keys())
-        )
+        supported = ", ".join(sorted(SUPPORTED_EXTENSIONS.keys()))
 
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
@@ -106,12 +104,8 @@ async def _save_upload(
     upload: UploadFile,
     destination: Path,
 ) -> int:
-    """
-    Save an upload while enforcing the maximum size.
+    """Save an upload while enforcing the maximum file size."""
 
-    The file is read in small chunks so a large upload is not loaded
-    completely into memory.
-    """
     total_size = 0
 
     try:
@@ -134,12 +128,6 @@ async def _save_upload(
                     )
 
                 output_file.write(data)
-
-    except HTTPException:
-        if destination.exists():
-            destination.unlink()
-
-        raise
 
     except Exception:
         if destination.exists():
@@ -164,16 +152,15 @@ async def upload_document(
     current_user: User = Depends(get_current_user),
 ):
     """
-    Upload and process an approved knowledge document.
+    Upload, extract, chunk and index an approved knowledge document.
 
     Supported formats:
     PDF, DOCX, TXT and Markdown.
 
     Approved categories:
-    SERVICE_MANUAL,
-    MAINTENANCE_SCHEDULE,
-    WARRANTY.
+    SERVICE_MANUAL, MAINTENANCE_SCHEDULE, WARRANTY.
     """
+
     _validate_staff_role(current_user)
 
     if not file.filename:
@@ -195,17 +182,12 @@ async def upload_document(
 
     document_type = _validate_extension(file.filename)
 
-    # Reject an explicitly dangerous or unexpected MIME type where
-    # the client supplied one. MIME type alone is not trusted for
-    # authorization; the extension is validated above.
     allowed_mime_types = {
         "PDF": {"application/pdf"},
         "DOCX": {
             "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
         },
-        "TXT": {
-            "text/plain",
-        },
+        "TXT": {"text/plain"},
         "MARKDOWN": {
             "text/markdown",
             "text/plain",
@@ -220,7 +202,7 @@ async def upload_document(
                 status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                 detail=(
                     f"The uploaded content type '{file.content_type}' "
-                    f"does not match the selected document format."
+                    "does not match the selected document format."
                 ),
             )
 
@@ -231,10 +213,13 @@ async def upload_document(
             upload=file,
             destination=destination,
         )
+
     except HTTPException:
         raise
+
     except Exception as exc:
         logger.exception("Failed to save uploaded document.")
+
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Unable to save the uploaded document.",
@@ -255,15 +240,34 @@ async def upload_document(
         },
     )
 
-    db.add(document)
-    db.flush()
+    # Save the document first so its ID remains available
+    # even if extraction or embedding generation fails.
+    try:
+        db.add(document)
+        db.commit()
+        db.refresh(document)
+
+    except Exception as exc:
+        db.rollback()
+
+        if destination.exists():
+            destination.unlink()
+
+        logger.exception("Failed to create knowledge document record.")
+
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Unable to create the knowledge document record.",
+        ) from exc
 
     try:
+        # Step 1: Extract text from the uploaded file.
         extracted = extract_text(
             file_path=destination,
             filename=file.filename,
         )
 
+        # Step 2: Divide extracted text into smaller chunks.
         chunks = chunk_document(
             pages=extracted.pages,
         )
@@ -273,6 +277,7 @@ async def upload_document(
                 "No usable text chunks were extracted from the document."
             )
 
+        # Step 3: Save chunks in PostgreSQL.
         for chunk in chunks:
             db_chunk = KnowledgeChunk(
                 document_id=document.id,
@@ -288,7 +293,22 @@ async def upload_document(
 
             db.add(db_chunk)
 
-        document.status = "COMPLETED"
+        # Make chunk rows available to the indexing query.
+        db.flush()
+
+        # Step 4: Generate and save vector embeddings.
+        indexed_count = index_document_chunks(
+            db=db,
+            document_id=document.id,
+        )
+
+        if indexed_count != len(chunks):
+            raise RuntimeError(
+                "Not all document chunks were successfully indexed."
+            )
+
+        # Step 5: Mark the document as ready for retrieval.
+        document.status = "INDEXED"
 
         metadata = dict(document.document_metadata or {})
 
@@ -297,16 +317,18 @@ async def upload_document(
                 "page_count": len(extracted.pages),
                 "chunk_count": len(chunks),
                 "text_length": len(extracted.full_text),
+                "indexed_chunk_count": indexed_count,
             }
         )
 
         document.document_metadata = metadata
 
+        # Step 6: Commit chunks, embeddings and document status together.
         db.commit()
         db.refresh(document)
 
         logger.info(
-            "Knowledge document processed successfully: document_id=%s",
+            "Knowledge document indexed successfully: document_id=%s",
             document.id,
         )
 
@@ -319,14 +341,15 @@ async def upload_document(
             "file_size": file_size,
             "page_count": len(extracted.pages),
             "chunk_count": len(chunks),
-            "message": "Document uploaded and processed successfully.",
+            "indexed_chunk_count": indexed_count,
+            "message": "Document uploaded and indexed successfully.",
         }
 
     except Exception as exc:
         db.rollback()
 
-        # Update status in a separate transaction so processing failure
-        # is visible in the database.
+        # The document record was committed before processing.
+        # Update its status in a separate transaction.
         try:
             failed_document = db.get(
                 KnowledgeDocument,
@@ -349,6 +372,11 @@ async def upload_document(
         except Exception:
             db.rollback()
 
+            logger.exception(
+                "Unable to update failed document status: document_id=%s",
+                document.id,
+            )
+
         logger.exception(
             "Knowledge document processing failed: document_id=%s",
             document.id,
@@ -357,7 +385,8 @@ async def upload_document(
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=(
-                "The document was uploaded but could not be processed. "
-                "Check that it contains readable text."
+                "The document was uploaded but could not be processed "
+                "or indexed. Check that it contains readable text "
+                "and that the embedding model is available."
             ),
         ) from exc

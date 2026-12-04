@@ -1,0 +1,179 @@
+VEHICLE SERVICE CENTRE KNOWLEDGE BASE
+
+Purpose: General educational information for a vehicle-service
+assistant. Vehicle manufacturers’ owner manuals and service schedules
+take priority. Exact prices, service-centre offerings, booking policies,
+opening hours, and booking status must come from the service centre’s
+approved records or live application data. Do not invent these details.
+
+1.  What is a vehicle safety guard? A vehicle safety guard is a general
+    phrase, not the name of one specific standard part. It may refer to
+    a protective cover, guard, or a vehicle safety system designed to
+    reduce the risk of injury or damage. The exact meaning depends on
+    the vehicle and component. Ask the user which guard or safety
+    feature they mean if they need information about a specific part.
+    Never advise removing or bypassing a safety guard.
+
+2.  Why is regular vehicle maintenance important? Regular maintenance
+    helps keep a vehicle safe, reliable, and efficient. It can identify
+    wear or faults early, reduce the risk of unexpected breakdowns,
+    support fuel efficiency, and help extend vehicle life. Follow the
+    maintenance intervals in the owner’s manual.
+
+3.  How often should I change my engine oil? The correct interval
+    depends on the vehicle, engine, oil specification, driving
+    conditions, and manufacturer’s service schedule. Check the owner’s
+    manual or service reminder. Severe use, such as frequent short
+    trips, heavy traffic, towing, or dusty conditions, may require more
+    frequent servicing. Use only the oil grade and specification
+    approved for the vehicle.
+
+4.  How do I check engine oil levels? Park on level ground, switch off
+    the engine, and allow it to cool or settle as directed in the
+    owner’s manual. Find the dipstick, remove it, wipe it clean,
+    reinsert it fully, and remove it again to read the level. It should
+    be between the MIN and MAX marks. If the vehicle has an electronic
+    oil-level display, follow the manual. Do not overfill. If the level
+    is very low or an oil-pressure warning appears, stop safely and seek
+    assistance.
+
+5.  What happens if I don’t change engine oil regularly? Old or degraded
+    oil may lose its ability to lubricate and protect engine components.
+    This can increase friction, heat, deposits, and engine wear, and may
+    eventually cause serious engine damage. Follow the manufacturer’s
+    oil-change schedule.
+
+6.  How often should I check tyre pressure? Check tyre pressure at least
+    once a month and before long journeys. Check when tyres are cold,
+    using the pressure recommended on the vehicle’s tyre-information
+    label or owner’s manual, not the maximum pressure printed on the
+    tyre sidewall. Check the spare tyre if the vehicle has one. Adjust
+    for load only as the manufacturer specifies.
+
+7.  What are the signs of tyre damage? Warning signs include cuts,
+    cracks, bulges, exposed cords, embedded objects, repeated pressure
+    loss, uneven wear, or tread worn down to the wear indicators. A
+    bulge or exposed cord can indicate serious damage. Avoid driving on
+    a visibly damaged tyre; arrange a professional inspection or
+    replacement.
+
+8.  When should I replace my tyres? Replace tyres when tread reaches the
+    legal limit in your location or the manufacturer’s replacement
+    threshold, or when there is serious damage, ageing, or persistent
+    pressure loss. Replace sooner if a qualified tyre professional
+    advises it. Check local legal requirements and the vehicle manual.
+    Do not rely only on appearance.
+
+9.  Why is brake inspection important? Brakes are essential for
+    controlling and stopping the vehicle. Regular inspection can
+    identify worn pads or shoes, damaged discs or drums, leaks, and
+    other faults before they become dangerous. Have brakes checked at
+    the intervals in the service schedule and whenever symptoms appear.
+
+10. What are the common signs of brake failure? Warning signs include a
+    soft or sinking brake pedal, longer stopping distance, grinding or
+    unusual squealing, vehicle pulling to one side, vibration during
+    braking, brake-fluid leaks, or a brake warning light. If braking
+    feels reduced or unsafe, stop in a safe place and arrange
+    professional assistance. Do not continue driving to test the brakes.
+
+11. How can I improve my vehicle’s fuel efficiency? Keep tyres at the
+    recommended pressure, maintain the engine according to the service
+    schedule, drive smoothly, accelerate gradually, anticipate traffic,
+    avoid unnecessary idling, remove excess weight, and use air
+    conditioning sensibly. Fuel economy also depends on traffic, road
+    conditions, load, and vehicle condition.
+
+12. Why is my car engine overheating? Possible causes include low
+    coolant, a coolant leak, a faulty thermostat, radiator or
+    cooling-fan problems, a failing water pump, or restricted airflow.
+    If the temperature warning appears, pull over safely and switch off
+    the engine. Never open a hot radiator or coolant cap. Allow the
+    engine to cool and arrange professional help if the warning
+    continues or coolant is leaking.
+
+13. Why is my car battery draining? Possible causes include lights or
+    accessories left on, an ageing or damaged battery, corroded or loose
+    terminals, a charging-system fault, or an electrical component
+    drawing power while the vehicle is off. A technician can test the
+    battery and charging system. If the battery repeatedly goes flat, do
+    not assume that replacing it alone will fix the cause.
+
+14. Why does my vehicle produce unusual noise? Noise can come from
+    tyres, brakes, suspension, steering, belts, engine components, or
+    loose parts. The location, timing, and type of noise help diagnose
+    it. Note whether it happens during braking, turning, acceleration,
+    or over bumps, and arrange an inspection. If the noise is sudden and
+    severe, or comes with a warning light or loss of control, stop
+    safely and seek assistance.
+
+15. Why is black smoke coming from my exhaust? On many petrol and diesel
+    vehicles, black smoke can indicate excessive fuel or incomplete
+    combustion. Possible causes include an air-filter restriction,
+    fuel-injection issue, sensor fault, or engine-management problem.
+    The cause depends on engine type and emissions system. Arrange a
+    diagnostic inspection, especially if smoke is persistent or power
+    and fuel economy have changed.
+
+16. Why does my car vibrate while driving? Possible causes include
+    unbalanced or damaged tyres, wheel alignment issues, worn suspension
+    or steering parts, brake-disc problems, or engine and drivetrain
+    faults. The speed and conditions when vibration occurs can help
+    diagnosis. Stop driving if vibration is severe, control is affected,
+    or a tyre appears damaged, and seek inspection.
+
+17. What services does your service centre provide? The available
+    services depend on the specific service centre. Common examples may
+    include scheduled maintenance, engine-oil and filter changes, brake
+    inspection, tyre services, battery checks, diagnostics, and repairs.
+    The assistant must provide only the services listed in the centre’s
+    approved service catalogue. If that catalogue is not available, ask
+    the customer to contact the service centre rather than promising a
+    service.
+
+18. How can I book a vehicle service? If online booking is enabled, sign
+    in to the service application, choose or add your vehicle, select an
+    available service type and appointment slot, provide the requested
+    details, and submit the booking. A booking is confirmed only when
+    the application returns a successful confirmation. If online booking
+    is unavailable, contact the service centre directly. Do not invent
+    appointment availability.
+
+19. How can I cancel my service booking? Cancellation rules depend on
+    the service centre. If the application provides cancellation, sign
+    in, open your bookings, select the relevant booking, and use the
+    cancellation action. Check for a cancellation confirmation. If no
+    cancellation option is available, contact the service centre. The
+    assistant must not claim a booking was cancelled unless the
+    application confirms the change.
+
+20. How can I check my booking status? If booking status is available in
+    the application, sign in and open your bookings to view the latest
+    status. Status labels may include pending, confirmed, cancelled, or
+    completed, depending on the system. The assistant must retrieve the
+    actual booking record before reporting a user’s status and must not
+    guess.
+
+21. What is a job card? A job card is a service-centre record for a
+    vehicle’s repair or maintenance work. It typically records customer
+    and vehicle details, reported concerns, inspection findings,
+    recommended work, parts, labour, estimates, technician notes, and
+    work status. The exact fields vary by service centre. An estimate is
+    not necessarily a final invoice; confirm approved work and costs
+    with the service centre.
+
+SAFETY AND ANSWERING RULES
+
+-   Give general guidance, not a definitive diagnosis. Ask follow-up
+    questions when needed.
+-   The owner’s manual and manufacturer’s service schedule take
+    priority.
+-   Never invent service-centre prices, policies, services, appointment
+    slots, or booking status. Retrieve these from approved data or say
+    they are not available.
+-   For brake failure, severe overheating, tyre bulges/exposed cords,
+    smoke with warning signs, or loss of vehicle control, advise the
+    user to stop safely and seek professional assistance. Do not
+    encourage continued driving.
+-   Never tell users to open a hot cooling system, bypass safety
+    equipment, or work under a vehicle supported only by a jack.

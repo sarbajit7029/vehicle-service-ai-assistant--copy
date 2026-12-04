@@ -1,10 +1,14 @@
-from __future__ import annotations
-
 from datetime import timedelta
 
-from fastapi.testclient import TestClient
+import jwt
+import pytest
 
-from app.core.security import create_access_token, decode_access_token
+from app.core.security import (
+    create_access_token,
+    decode_access_token,
+    hash_password,
+    verify_password,
+)
 
 
 def test_jwt_creation_and_decode():
@@ -26,16 +30,11 @@ def test_expired_jwt():
         expires_delta=timedelta(seconds=-10),
     )
 
-    try:
+    with pytest.raises(jwt.ExpiredSignatureError):
         decode_access_token(token)
-        assert False, "Expired token should be rejected"
-    except Exception:
-        assert True
 
 
 def test_password_hashing():
-    from app.core.security import hash_password, verify_password
-
     password = "TestPassword@123"
 
     hashed = hash_password(password)
@@ -46,24 +45,18 @@ def test_password_hashing():
 
 
 def test_invalid_password():
-    from app.core.security import hash_password, verify_password
-
     hashed = hash_password("CorrectPassword@123")
 
     assert verify_password("WrongPassword@123", hashed) is False
 
 
-def test_invalid_login():
-    from app.main import app
-
-    client = TestClient(app)
-
+def test_invalid_login(client, clean_database):
     response = client.post(
         "/api/v1/auth/login",
         data={
-            "username": "customer@example.com",
+            "username": "missing@example.com",
             "password": "WrongPassword@123",
         },
     )
 
-    assert response.status_code in (401, 400)
+    assert response.status_code == 401

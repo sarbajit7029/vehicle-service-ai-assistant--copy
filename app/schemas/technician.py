@@ -1,5 +1,5 @@
+
 from datetime import datetime
-from typing import Any
 
 from pydantic import Field
 
@@ -11,8 +11,8 @@ class TechnicianCreate(SchemaBase):
 
     user_id: int = Field(..., gt=0)
 
-    specialities: dict[str, Any] = Field(
-        default_factory=dict,
+    specialities: list[str] = Field(
+        default_factory=list,
     )
 
     is_active: bool = True
@@ -21,7 +21,7 @@ class TechnicianCreate(SchemaBase):
 class TechnicianUpdate(SchemaBase):
     """Schema for updating a technician."""
 
-    specialities: dict[str, Any] | None = None
+    specialities: list[str] | None = None
 
     is_active: bool | None = None
 
@@ -31,7 +31,7 @@ class TechnicianResponse(SchemaBase):
 
     id: int
     user_id: int
-    specialities: dict[str, Any]
+    specialities: list[str]
     is_active: bool
     created_at: datetime
     updated_at: datetime

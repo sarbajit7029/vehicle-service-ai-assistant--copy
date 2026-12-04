@@ -72,7 +72,7 @@ def build_similarity_query(
         )
         .where(
             KnowledgeChunk.embedding.is_not(None),
-            KnowledgeDocument.status == "COMPLETED",
+            KnowledgeDocument.status == "INDEXED",
             similarity_expression >= similarity_threshold,
         )
         .order_by(similarity_expression.desc())

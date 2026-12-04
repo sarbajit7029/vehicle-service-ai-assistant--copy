@@ -1,97 +1,106 @@
-from decimal import Decimal
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db.models.service_type import ServiceType
+from app.db.models.technician import Technician
 
 
-def get_service_type(
+def get_technician(
     db: Session,
-    service_type_id: int,
-) -> ServiceType | None:
-    """Get a service type by ID."""
+    technician_id: int,
+) -> Technician | None:
+    """Get a technician by ID."""
+
     return db.scalar(
-        select(ServiceType).where(
-            ServiceType.id == service_type_id
+        select(Technician).where(
+            Technician.id == technician_id
         )
     )
 
 
-def get_service_types(
+def get_technician_by_user_id(
+    db: Session,
+    user_id: int,
+) -> Technician | None:
+    """Get a technician using the linked user ID."""
+
+    return db.scalar(
+        select(Technician).where(
+            Technician.user_id == user_id
+        )
+    )
+
+
+def get_technicians(
     db: Session,
     skip: int = 0,
     limit: int = 100,
-) -> list[ServiceType]:
-    """Get all service types."""
-    return list(
-        db.scalars(
-            select(ServiceType)
-            .order_by(ServiceType.id)
-            .offset(skip)
-            .limit(limit)
-        ).all()
+    is_active: bool | None = None,
+) -> list[Technician]:
+    """Get technicians with optional active-status filtering."""
+
+    statement = select(Technician).order_by(
+        Technician.id
     )
 
+    if is_active is not None:
+        statement = statement.where(
+            Technician.is_active == is_active
+        )
 
-def create_service_type(
+    statement = statement.offset(skip).limit(limit)
+
+    return list(db.scalars(statement).all())
+
+
+def create_technician(
     db: Session,
     *,
-    name: str,
-    description: str | None,
-    base_price: Decimal,
-    duration_minutes: int,
-) -> ServiceType:
-    """Create a service type."""
+    user_id: int,
+    specialities: list[str] | None = None,
+    is_active: bool = True,
+) -> Technician:
+    """Create a technician profile."""
 
-    service_type = ServiceType(
-        name=name,
-        description=description,
-        base_price=base_price,
-        duration_minutes=duration_minutes,
+    technician = Technician(
+        user_id=user_id,
+        specialities=specialities or [],
+        is_active=is_active,
     )
 
-    db.add(service_type)
+    db.add(technician)
     db.commit()
-    db.refresh(service_type)
+    db.refresh(technician)
 
-    return service_type
+    return technician
 
 
-def update_service_type(
+def update_technician(
     db: Session,
-    service_type: ServiceType,
+    technician: Technician,
     *,
-    name: str | None = None,
-    description: str | None = None,
-    base_price: Decimal | None = None,
-    duration_minutes: int | None = None,
-) -> ServiceType:
-    """Update a service type."""
+    specialities: list[str] | None = None,
+    is_active: bool | None = None,
+) -> Technician:
+    """Update a technician profile."""
 
-    if name is not None:
-        service_type.name = name
+    if specialities is not None:
+        technician.specialities = specialities
 
-    if description is not None:
-        service_type.description = description
-
-    if base_price is not None:
-        service_type.base_price = base_price
-
-    if duration_minutes is not None:
-        service_type.duration_minutes = duration_minutes
+    if is_active is not None:
+        technician.is_active = is_active
 
     db.commit()
-    db.refresh(service_type)
+    db.refresh(technician)
 
-    return service_type
+    return technician
 
 
-def delete_service_type(
+def delete_technician(
     db: Session,
-    service_type: ServiceType,
+    technician: Technician,
 ) -> None:
-    """Delete a service type."""
+    """Delete a technician profile."""
 
-    db.delete(service_type)
+    db.delete(technician)
     db.commit()
